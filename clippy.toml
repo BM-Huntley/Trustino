@@ -1,0 +1,3 @@
+# Clippy configuration. Lint *levels* (deny/warn) are set as crate-level
+# attributes in each crate's lib.rs; this file only carries clippy knobs.
+msrv = "1.88.0"

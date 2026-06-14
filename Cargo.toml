@@ -1,0 +1,44 @@
+# Trustino — Cargo workspace root (virtual manifest).
+#
+# `trustino-core` is a pure-Rust crate (no PyO3) that holds the Trino REST
+# protocol model, the Trino-type parser, the Trino -> Arrow schema mapping, and
+# the Arrow RecordBatch builders. `trustino-py` is the thin PyO3 binding crate
+# that maturin compiles into the `trustino._trustino` extension module.
+
+[workspace]
+resolver = "2"
+members = ["crates/trustino-core", "crates/trustino-py"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.88"
+authors = ["Trustino contributors"]
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/BM-Huntley/Trustino"
+homepage = "https://github.com/BM-Huntley/Trustino"
+description = "A Trino-specific, type-correct reader that streams query results into Apache Arrow / Polars."
+keywords = ["trino", "polars", "arrow", "dataframe", "sql"]
+categories = ["database", "api-bindings"]
+
+# Shared dependency versions. Member crates opt in with `{ workspace = true }`.
+#
+# Arrow version coupling (read before bumping): when the Arrow C Data Interface
+# handoff is implemented in `trustino-py`, the `arrow-*` versions below MUST equal
+# the Arrow version re-exported by `pyo3-arrow`, or the zero-copy bridge will not
+# compile. Bump them together. See CONTRIBUTING.md.
+[workspace.dependencies]
+trustino-core = { path = "crates/trustino-core", version = "0.0.1" }
+arrow-schema = "59"
+arrow-array = "59"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+pyo3 = "0.29"
+
+# Optimized release profile for the wheels we ship.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

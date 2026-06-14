@@ -1,0 +1,22 @@
+[package]
+name = "trustino-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Pure-Rust core for Trustino: Trino REST protocol model, type parsing, and the Trino -> Apache Arrow mapping."
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "trustino_core"
+
+[dependencies]
+arrow-schema = { workspace = true }
+arrow-array = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

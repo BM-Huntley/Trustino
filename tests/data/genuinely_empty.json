@@ -1,0 +1,15 @@
+[
+  {
+    "id": "20260613_000003_00003_trust",
+    "columns": [
+      { "name": "id", "type": "bigint", "typeSignature": { "rawType": "bigint", "arguments": [] } },
+      {
+        "name": "label",
+        "type": "varchar",
+        "typeSignature": { "rawType": "varchar", "arguments": [{ "kind": "LONG", "value": 2147483647 }] }
+      }
+    ],
+    "data": null,
+    "stats": { "state": "FINISHED" }
+  }
+]

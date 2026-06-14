@@ -1,0 +1,25 @@
+[
+  {
+    "id": "20260613_000001_00001_trust",
+    "infoUri": "http://localhost:8080/ui/query.html?20260613_000001_00001_trust",
+    "columns": [
+      {
+        "name": "event_time",
+        "type": "timestamp(6) with time zone",
+        "typeSignature": { "rawType": "timestamp with time zone", "arguments": [{ "kind": "LONG", "value": 6 }] }
+      },
+      {
+        "name": "amount",
+        "type": "decimal(38,9)",
+        "typeSignature": { "rawType": "decimal", "arguments": [{ "kind": "LONG", "value": 38 }, { "kind": "LONG", "value": 9 }] }
+      },
+      {
+        "name": "label",
+        "type": "varchar(255)",
+        "typeSignature": { "rawType": "varchar", "arguments": [{ "kind": "LONG", "value": 255 }] }
+      }
+    ],
+    "data": [["2020-05-11 00:00:00.000000 America/Vancouver", "123.456000000", "hello"]],
+    "stats": { "state": "FINISHED" }
+  }
+]

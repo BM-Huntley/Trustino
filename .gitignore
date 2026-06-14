@@ -1,0 +1,42 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Compiled extension (built in place by `maturin develop`)
+python/trustino/*.so
+python/trustino/*.pyd
+python/trustino/*.dylib
+
+# Tooling caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Docs build output
+site/
+
+# Audit artifacts
+requirements-audit.txt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local agent/harness state
+.claude/
+
+# Private scaffolding inputs — NOT for the public repo (contain internal content).
+# These were the source material used to generate CLAUDE.md and this scaffold.
+/Opus.md
+/actor_critic.md
+/Prompt.md

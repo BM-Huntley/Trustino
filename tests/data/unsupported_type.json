@@ -1,0 +1,14 @@
+[
+  {
+    "id": "20260613_000005_00005_trust",
+    "columns": [
+      {
+        "name": "region",
+        "type": "Geometry",
+        "typeSignature": { "rawType": "Geometry", "arguments": [] }
+      }
+    ],
+    "data": [["POINT (0 0)"]],
+    "stats": { "state": "FINISHED" }
+  }
+]

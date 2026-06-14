@@ -1,0 +1,4 @@
+# Normalize all text files to LF in the repository and on checkout, on every
+# platform (matches .editorconfig `end_of_line = lf`). Prevents CRLF churn and
+# keeps shell scripts, Rust, and Python consistent across Windows/Linux/macOS.
+* text=auto eol=lf

@@ -1,0 +1,96 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "trustino"
+description = "A Trino-specific, type-correct reader that streams query results into Polars via Apache Arrow."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0 OR MIT" }
+authors = [{ name = "Trustino contributors" }]
+keywords = ["trino", "polars", "arrow", "dataframe", "sql", "iceberg"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: Apache Software License",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["polars>=1.0"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/BM-Huntley/Trustino"
+Repository = "https://github.com/BM-Huntley/Trustino"
+Documentation = "https://trustino.readthedocs.io"
+Issues = "https://github.com/BM-Huntley/Trustino/issues"
+
+[project.optional-dependencies]
+# pyarrow is only a fallback Arrow bridge; the default path uses the Arrow C Data
+# Interface (PyCapsule) and does not require pyarrow.
+pyarrow = ["pyarrow>=15"]
+
+# Development tooling, installed into a uv-managed virtual environment.
+# Local workflow:  uv venv && uv sync --group dev && uv run maturin develop
+[dependency-groups]
+dev = [
+    "maturin>=1.7,<2",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "pytest>=8.0",
+]
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.26",
+]
+
+[tool.maturin]
+# Mixed Rust/Python layout: hand-written Python under python/, native module built
+# from the binding crate and placed at python/trustino/_trustino.{so,pyd}.
+python-source = "python"
+module-name = "trustino._trustino"
+manifest-path = "crates/trustino-py/Cargo.toml"
+strip = true
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+src = ["python", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "D"]
+# D203/D213 conflict with D211/D212; pick the latter pair via ignore.
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests and type stubs do not require docstrings.
+"tests/**" = ["D"]
+"**/*.pyi" = ["D"]
+
+[tool.mypy]
+# Runtime floor is 3.9 (abi3-py39 wheels); mypy >=2 only targets 3.10+, so we
+# type-check against 3.10. The package has no 3.10-only runtime syntax.
+python_version = "3.10"
+strict = true
+files = ["python", "tests"]
+mypy_path = "python"
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+markers = [
+    "integration: tests that need a live Trino cluster (deselected unless RUN_LIVE_TRINO=1)",
+]

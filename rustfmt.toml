@@ -1,0 +1,4 @@
+# Only stable rustfmt options are used here so `cargo fmt` works on the pinned
+# stable toolchain without requiring nightly.
+edition = "2021"
+max_width = 100

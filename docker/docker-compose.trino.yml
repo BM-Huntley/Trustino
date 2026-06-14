@@ -1,0 +1,20 @@
+# Optional local Trino for integration tests (deselected from the default suite).
+#
+#   docker compose -f docker/docker-compose.trino.yml up -d
+#   RUN_LIVE_TRINO=1 uv run pytest -m integration
+#   docker compose -f docker/docker-compose.trino.yml down
+#
+# The trinodb/trino image ships the `tpch` and `memory` catalogs out of the box,
+# which is enough for type-mapping integration tests. Pin a concrete tag (instead
+# of `latest`) before relying on this in CI.
+services:
+  trino:
+    image: trinodb/trino:latest
+    container_name: trustino-trino
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "trino", "--execute", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12

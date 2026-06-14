@@ -1,0 +1,32 @@
+site_name: Trustino
+site_description: A Trino-specific, type-correct reader for Polars via Apache Arrow.
+repo_url: https://github.com/BM-Huntley/Trustino
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+    - content.code.annotate
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Usage: usage.md
+  - Type support: type-support.md
+  - vs ConnectorX: comparison.md
+  - Performance: performance.md
+  - API reference: api.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+# mkdocstrings (Python API autodoc) is added in Phase 1, once the public API is
+# implemented; it imports the built package, so the docs build will then also
+# require the Rust toolchain + `maturin develop`.

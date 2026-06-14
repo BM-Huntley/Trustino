@@ -1,0 +1,25 @@
+[package]
+name = "trustino-py"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "PyO3 bindings for Trustino, compiled into the trustino._trustino extension module."
+publish = false
+
+[lib]
+# Leading-underscore module name keeps the native extension private; the public
+# Python API lives in python/trustino/__init__.py. maturin places the built
+# artifact at python/trustino/_trustino.{so,pyd} per `module-name` in pyproject.
+name = "_trustino"
+crate-type = ["cdylib"]
+
+[dependencies]
+trustino-core = { workspace = true }
+# abi3-py39 builds a single stable-ABI wheel that works on CPython 3.9+.
+# When the Arrow C Data Interface handoff lands, add `pyo3-arrow` here and keep
+# its re-exported Arrow version equal to the workspace `arrow-*` version.
+pyo3 = { workspace = true, features = ["extension-module", "abi3-py39"] }
