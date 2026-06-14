@@ -13,8 +13,8 @@ jobs:
     name: mkdocs build --strict
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
       # Builds the static site in an ephemeral env; --strict fails on broken refs.
       # When mkdocstrings autodoc (importing the built package) is enabled in
       # Phase 1, this job will also need the Rust toolchain + `maturin develop`.

@@ -20,7 +20,7 @@ jobs:
     name: cargo-deny (advisories, licenses, bans, sources)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
           command: check
@@ -29,8 +29,8 @@ jobs:
     name: pip-audit (Python dependencies)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
       # Resolve runtime deps without building the project, then audit them.
       - run: uv export --no-emit-project --format requirements-txt --output-file requirements-audit.txt
       - run: uv run --no-project --with pip-audit pip-audit -r requirements-audit.txt
